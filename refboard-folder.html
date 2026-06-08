@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绘画参考素材库 - 文件夹版</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #151519;
+            --bg-tertiary: #1c1c22;
+            --bg-card: #1e1e24;
+            --bg-hover: #252530;
+            --accent-primary: #e8c547;
+            --accent-secondary: #f0d068;
+            --accent-tertiary: #c9a83a;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --text-muted: #636366;
+            --border-color: #2c2c32;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(232, 197, 71, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(232, 197, 71, 0.02) 0%, transparent 50%);
+            pointer-events: none; z-index: 0;
+        }
+        .header {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: 64px;
+            background: rgba(13, 13, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex; align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 1px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .nav-center { flex: 1; display: flex; justify-content: center; gap: 8px; }
+        .nav-btn {
+            padding: 8px 20px;
+            background: transparent; border: none;
+            color: var(--text-secondary);
+            font-size: 14px; font-weight: 500;
+            cursor: pointer; border-radius: var(--radius-sm);
+            transition: all 0.2s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .nav-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .nav-btn.active { background: var(--bg-tertiary); color: var(--accent-primary); }
+        .header-actions { display: flex; gap: 12px; }
+        .btn {
+            padding: 10px 20px; border: none; border-radius: var(--radius-sm);
+            font-size: 14px; font-weight: 500; cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            color: var(--bg-primary);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(232, 197, 71, 0.3); }
+        .btn-secondary {
+            background: var(--bg-tertiary); color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover { background: var(--bg-hover); border-color: var(--accent-primary); }
+        .btn-danger {
+            background: #dc3545; color: white;
+            border: none;
+        }
+        .btn-danger:hover { background: #c82333; }
+        .btn-sm {
+            padding: 6px 12px; font-size: 12px;
+        }
+        .sidebar {
+            position: fixed; left: 0; top: 64px;
+            width: 260px; height: calc(100vh - 64px);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto; padding: 20px 0;
+            z-index: 50;
+        }
+        .sidebar::-webkit-scrollbar { width: 6px; }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+        .sidebar-section { margin-bottom: 24px; }
+        .sidebar-title {
+            font-size: 11px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--text-muted); padding: 0 20px; margin-bottom: 12px;
+        }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px; }
+        .tag {
+            padding: 6px 12px; background: var(--bg-tertiary);
+            border-radius: 20px; font-size: 13px; color: var(--text-secondary);
+            cursor: pointer; transition: all 0.2s;
+            border: 1px solid transparent;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .tag:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .tag.active { background: rgba(232, 197, 71, 0.15); color: var(--accent-primary); border-color: var(--accent-primary); }
+        .tag .count { font-size: 11px; background: var(--bg-primary); padding: 2px 6px; border-radius: 10px; }
+        .sidebar-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 20px; color: var(--text-secondary);
+            cursor: pointer; transition: all 0.2s; font-size: 14px;
+        }
+        .sidebar-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .sidebar-item.active {
+            background: rgba(232, 197, 71, 0.1);
+            color: var(--accent-primary);
+            border-left: 3px solid var(--accent-primary);
+        }
+        .main { margin-left: 260px; margin-top: 64px; padding: 24px; min-height: calc(100vh - 64px); }
+        .toolbar {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 24px; gap: 16px;
+        }
+        .search-box { flex: 1; max-width: 500px; position: relative; }
+        .search-box input {
+            width: 100%; padding: 12px 20px 12px 48px;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: var(--radius); color: var(--text-primary);
+            font-size: 14px; transition: all 0.2s;
+        }
+        .search-box input:focus { outline: none; border-color: var(--accent-primary); background: var(--bg-tertiary); }
+        .search-box input::placeholder { color: var(--text-muted); }
+        .search-box .icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .toolbar-actions { display: flex; gap: 12px; align-items: center; }
+        .view-toggle { display: flex; background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 4px; }
+        .view-toggle button {
+            padding: 8px 12px; background: transparent; border: none;
+            color: var(--text-muted); cursor: pointer; border-radius: 6px; transition: all 0.2s;
+        }
+        .view-toggle button.active { background: var(--bg-tertiary); color: var(--accent-primary); }
+        .sort-select {
+            padding: 10px 16px; background: var(--bg-secondary);
+            border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            color: var(--text-primary); font-size: 14px; cursor: pointer;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .image-card {
+            position: relative; background: var(--bg-card);
+            border-radius: var(--radius); overflow: hidden;
+            cursor: pointer; transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+        .image-card:hover { transform: translateY(-4px); border-color: var(--accent-primary); box-shadow: var(--shadow); }
+        .image-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+        .image-card .overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .image-card:hover .overlay { opacity: 1; }
+        .image-card .card-actions {
+            position: absolute; top: 12px; right: 12px;
+            display: flex; gap: 8px; opacity: 0; transition: opacity 0.3s;
+        }
+        .image-card:hover .card-actions { opacity: 1; }
+        .card-action-btn {
+            width: 32px; height: 32px;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+            border: none; border-radius: 50%; color: white;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .card-action-btn:hover { background: var(--accent-primary); color: var(--bg-primary); }
+        .card-action-btn.favorited { color: var(--accent-primary); }
+        .image-card .info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 12px; transform: translateY(100%); transition: transform 0.3s;
+        }
+        .image-card:hover .info { transform: translateY(0); }
+        .image-card .info h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .image-card .info .folder-tag {
+            display: inline-block;
+            font-size: 11px; padding: 3px 8px;
+            background: rgba(232, 197, 71, 0.2); color: var(--accent-primary);
+            border-radius: 10px; margin-bottom: 6px;
+        }
+        .image-card .info .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+        .image-card .info .mini-tag { font-size: 11px; padding: 3px 8px; background: rgba(255,255,255,0.15); border-radius: 10px; }
+        .rating { position: absolute; bottom: 12px; left: 12px; display: flex; gap: 2px; }
+        .rating .star { font-size: 14px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+        .rating .star.active, .rating .star:hover { color: var(--accent-primary); }
+        .image-list { display: flex; flex-direction: column; gap: 12px; }
+        .image-list-item {
+            display: flex; gap: 16px; background: var(--bg-card);
+            border-radius: var(--radius); padding: 12px;
+            cursor: pointer; transition: all 0.2s; border: 1px solid var(--border-color);
+        }
+        .image-list-item:hover { border-color: var(--accent-primary); background: var(--bg-hover); }
+        .image-list-item img { width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); }
+        .image-list-item .content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .image-list-item h4 { font-size: 15px; margin-bottom: 8px; }
+        .image-list-item .meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 16px; align-items: center; }
+        .modal {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);
+            z-index: 200; display: none; align-items: center; justify-content: center;
+            padding: 40px; gap: 20px;
+        }
+        .modal.active { display: flex; }
+        .modal-content { position: relative; max-width: 60vw; max-height: 90vh; }
+        .modal-content img { max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: var(--radius); cursor: zoom-in; }
+        .modal-content img:hover { opacity: 0.9; }
+        .modal-close {
+            position: absolute; top: -50px; right: 0;
+            width: 40px; height: 40px; background: var(--bg-tertiary);
+            border: none; border-radius: 50%; color: var(--text-primary);
+            cursor: pointer; font-size: 20px;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .modal-close:hover { background: var(--accent-primary); color: var(--bg-primary); }
+        .modal-zoom-btn {
+            position: absolute; top: -50px; right: 50px;
+            width: 40px; height: 40px; background: var(--bg-tertiary);
+            border: none; border-radius: 50%; color: var(--text-primary);
+            cursor: pointer; font-size: 18px;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .modal-zoom-btn:hover { background: var(--accent-primary); color: var(--bg-primary); }
+        .modal-sidebar {
+            width: 300px; max-height: 90vh; background: var(--bg-secondary);
+            border-radius: var(--radius); padding: 20px; overflow-y: auto;
+        }
+        .modal-section { margin-bottom: 24px; }
+        .modal-section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 12px; }
+        .modal-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .modal-tag {
+            padding: 6px 12px; background: var(--bg-tertiary);
+            border-radius: 20px; font-size: 13px; color: var(--text-secondary);
+            cursor: pointer; border: 1px solid transparent; transition: all 0.2s;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .modal-tag:hover { border-color: var(--accent-primary); }
+        .modal-tag.selected { background: rgba(232, 197, 71, 0.2); color: var(--accent-primary); border-color: var(--accent-primary); }
+        .modal-tag .remove-tag {
+            font-size: 14px; color: var(--text-muted); margin-left: 2px;
+        }
+        .modal-tag .remove-tag:hover { color: #dc3545; }
+        .modal-tag .edit-tag {
+            font-size: 12px; color: var(--text-muted); margin-left: 2px;
+        }
+        .modal-tag .edit-tag:hover { color: var(--accent-primary); }
+        .modal-tag.current-tags {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-primary);
+        }
+        .tag-edit-input {
+            background: var(--bg-primary); border: 1px solid var(--accent-primary);
+            border-radius: 20px; padding: 4px 10px; color: var(--text-primary);
+            font-size: 13px; outline: none; width: 80px;
+        }
+        .empty-state { text-align: center; padding: 80px 20px; }
+        .empty-state .icon { font-size: 80px; margin-bottom: 24px; opacity: 0.3; }
+        .empty-state h3 { font-size: 24px; margin-bottom: 12px; color: var(--text-primary); }
+        .empty-state p { color: var(--text-muted); margin-bottom: 24px; }
+        .stats-bar {
+            display: flex; gap: 24px; padding: 16px 24px;
+            background: var(--bg-secondary); border-radius: var(--radius);
+            margin-bottom: 24px;
+        }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-item .value { font-size: 24px; font-weight: 700; color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; }
+        .stat-item .label { font-size: 12px; color: var(--text-muted); }
+        .compare-container {
+            display: none; position: fixed; inset: 0;
+            background: var(--bg-primary); z-index: 250;
+            padding: 80px 40px 40px;
+        }
+        .compare-container.active { display: block; }
+        .compare-grid { display: grid; gap: 20px; height: 100%; }
+        .compare-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+        .compare-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .compare-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+        .compare-item {
+            position: relative; background: var(--bg-card); border-radius: var(--radius);
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .compare-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .compare-item .remove-compare {
+            position: absolute; top: 12px; right: 12px;
+            width: 32px; height: 32px; background: rgba(0,0,0,0.7);
+            border: none; border-radius: 50%; color: white; cursor: pointer;
+        }
+        .compare-placeholder { text-align: center; color: var(--text-muted); padding: 40px; }
+        .compare-placeholder .icon { font-size: 48px; margin-bottom: 12px; }
+        .random-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            z-index: 300; display: none; align-items: center; justify-content: center;
+            flex-direction: column;
+        }
+        .random-overlay.active { display: flex; }
+        .random-display { text-align: center; }
+        .random-display img {
+            max-width: 80vw; max-height: 70vh; border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .random-actions { margin-top: 30px; display: flex; gap: 16px; }
+        .toast {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-tertiary); padding: 14px 24px;
+            border-radius: var(--radius); box-shadow: var(--shadow);
+            z-index: 500; opacity: 0; transition: all 0.3s;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .welcome {
+            text-align: center; padding: 100px 20px;
+        }
+        .welcome h1 { font-size: 40px; margin-bottom: 16px; }
+        .welcome p { color: var(--text-muted); margin-bottom: 16px; font-size: 16px; }
+        .collections-view { display: none; }
+        .collection-card {
+            background: var(--bg-card); border-radius: var(--radius);
+            padding: 20px; cursor: pointer; transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+        .collection-card:hover { transform: translateY(-4px); border-color: var(--accent-primary); box-shadow: var(--shadow); }
+        .tag-input-wrapper { margin-top: 12px; display: flex; gap: 8px; }
+        .tag-input-wrapper input {
+            flex: 1; padding: 8px 12px; background: var(--bg-primary);
+            border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            color: var(--text-primary); font-size: 13px;
+        }
+        .tag-input-wrapper input:focus { outline: none; border-color: var(--accent-primary); }
+        .fullscreen-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.98);
+            z-index: 400; display: none; align-items: center; justify-content: center;
+            cursor: zoom-out;
+        }
+        .fullscreen-overlay.active { display: flex; }
+        .fullscreen-overlay img {
+            max-width: 95vw; max-height: 95vh; object-fit: contain;
+            animation: zoomIn 0.3s ease;
+            cursor: zoom-out;
+            user-select: none;
+        }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        .fullscreen-close {
+            position: absolute; top: 20px; right: 20px; z-index: 10;
+            width: 50px; height: 50px; background: var(--bg-tertiary);
+            border: none; border-radius: 50%; color: var(--text-primary);
+            cursor: pointer; font-size: 24px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .fullscreen-close:hover { background: var(--accent-primary); color: var(--bg-primary); }
+        .fullscreen-controls {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10;
+            display: flex; align-items: center; gap: 12px;
+            background: var(--bg-tertiary); padding: 8px 16px; border-radius: 25px;
+        }
+        .fullscreen-zoom-btn {
+            width: 36px; height: 36px; background: var(--bg-secondary);
+            border: 1px solid var(--border-color); border-radius: 50%;
+            color: var(--text-primary); cursor: pointer; font-size: 18px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .fullscreen-zoom-btn:hover { background: var(--accent-primary); color: var(--bg-primary); }
+        .fullscreen-zoom-level { color: var(--text-primary); font-size: 14px; min-width: 50px; text-align: center; }
+        @media (max-width: 1024px) { .sidebar { width: 200px; } .main { margin-left: 200px; } }
+        @media (max-width: 768px) { .sidebar { display: none; } .main { margin-left: 0; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo"><div class="logo-icon">R</div><span>RefBoard</span></div>
+        <nav class="nav-center">
+            <button class="nav-btn active" data-view="library"><span>📚</span>素材库</button>
+            <button class="nav-btn" data-view="collections"><span>📁</span>收藏夹</button>
+            <button class="nav-btn" data-view="compare"><span>⚖️</span>对比</button>
+        </nav>
+        <div class="header-actions">
+            <button class="btn btn-secondary" id="saveConfigBtn"><span>💾</span>保存配置</button>
+            <button class="btn btn-primary" id="openFolderBtn"><span>📁</span>选择文件夹</button>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-title">快速筛选</div>
+            <div class="sidebar-item active" data-filter="all"><span>📋</span><span>全部素材</span><span class="count" id="totalCount">0</span></div>
+            <div class="sidebar-item" data-filter="favorites"><span>⭐</span><span>我的收藏</span></div>
+            <div class="sidebar-item" id="randomBtn"><span>🎲</span><span>随机抽取</span></div>
+        </div>
+        <div class="sidebar-section" id="folderSection" style="display: none;">
+            <div class="sidebar-title">📂 文件夹分类</div>
+            <div class="tag-list" id="folderTagList"></div>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-title">标签分类</div>
+            <div class="tag-list" id="tagList"></div>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-title">自定义标签</div>
+            <div class="tag-list" id="customTagList"></div>
+            <div style="padding: 0 20px; margin-top: 12px;">
+                <button class="btn btn-secondary" style="width: 100%; font-size: 13px; padding: 8px;" id="addCustomTagBtn">+ 添加标签</button>
+                <div class="tag-input-wrapper" id="customTagInput" style="display: none;">
+                    <input type="text" placeholder="标签名..." id="newTagInput">
+                    <button class="btn btn-primary" style="padding: 8px 12px;" id="saveTagBtn">保存</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div id="welcome" class="welcome" style="display: none;">
+            <div style="font-size: 80px; margin-bottom: 24px;">🎨</div>
+            <h1>绘画参考素材库</h1>
+            <p>选择包含图片的文件夹，开始整理你的素材</p>
+            <p style="font-size: 14px; margin-top: 12px;">💡 提示：你可以创建子文件夹来自动分类图片，例如：手部、脚部、身体...</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">配置文件会自动保存在文件夹中，下次打开直接加载</p>
+            <button class="btn btn-primary" id="welcomeOpenFolder" style="margin-top: 16px;"><span>📁</span>选择素材文件夹</button>
+        </div>
+
+        <div id="libraryView">
+            <div class="stats-bar">
+                <div class="stat-item"><span class="value" id="statTotal">0</span><span class="label">总素材</span></div>
+                <div class="stat-item"><span class="value" id="statFolders">0</span><span class="label">分类</span></div>
+                <div class="stat-item"><span class="value" id="statFavorites">0</span><span class="label">收藏</span></div>
+            </div>
+            <div class="toolbar">
+                <div class="search-box"><span class="icon">🔍</span><input type="text" placeholder="搜索文件名或标签..." id="searchInput"></div>
+                <div class="toolbar-actions">
+                    <select class="sort-select" id="sortSelect">
+                        <option value="name-asc">名称 A-Z</option>
+                        <option value="name-desc">名称 Z-A</option>
+                        <option value="rating-desc">评分最高</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="active" data-view="grid"><span>▦</span></button>
+                        <button data-view="list"><span>☰</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="image-grid" id="imageGrid"></div>
+        </div>
+
+        <div id="collectionsView" class="collections-view">
+            <div class="stats-bar" style="margin-bottom: 24px;">
+                <div class="stat-item"><span class="value" id="collectionsCount">0</span><span class="label">收藏夹数量</span></div>
+            </div>
+            <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+                <input type="text" id="newCollectionName" placeholder="新收藏夹名称" style="flex: 1; padding: 10px 16px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px;">
+                <button class="btn btn-primary" id="createCollectionBtn">创建收藏夹</button>
+            </div>
+            <div id="collectionGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;"></div>
+        </div>
+    </main>
+
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closePreviewModal">&times;</button>
+            <button class="modal-zoom-btn" id="zoomImageBtn" title="放大查看">🔍</button>
+            <img src="" alt="" id="previewImage">
+        </div>
+        <div class="modal-sidebar">
+            <div class="modal-section"><h4>文件名</h4><p id="previewFilename">-</p></div>
+            <div class="modal-section"><h4>所在分类</h4><p id="previewFolder" style="color: var(--accent-primary);">-</p></div>
+            <div class="modal-section">
+                <h4>当前标签（✏️编辑 | ×删除）</h4>
+                <div class="modal-tags" id="currentTagsList"></div>
+            </div>
+            <div class="modal-section">
+                <h4>添加标签（点击添加）</h4>
+                <div class="modal-tags" id="previewTags"></div>
+                <div class="tag-input-wrapper" id="newTagSection">
+                    <input type="text" placeholder="输入新标签..." id="imageNewTag">
+                    <button class="btn btn-primary" style="padding: 8px 12px;" id="addNewTagBtn">添加</button>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>评分</h4>
+                <div class="rating" id="previewRating">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>操作</h4>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button class="btn btn-secondary" id="copyImageBtn"><span>📋</span> 复制图片</button>
+                    <button class="btn btn-secondary" id="addToCompareBtn"><span>⚖️</span> 添加到对比</button>
+                    <button class="btn btn-danger" id="deleteImageBtn"><span>🗑️</span> 从列表中移除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <button class="fullscreen-close" id="closeFullscreen">&times;</button>
+        <div class="fullscreen-controls">
+            <button class="fullscreen-zoom-btn" id="zoomOutBtn">−</button>
+            <span class="fullscreen-zoom-level" id="zoomLevel">100%</span>
+            <button class="fullscreen-zoom-btn" id="zoomInBtn">+</button>
+        </div>
+        <img src="" alt="" id="fullscreenImage">
+    </div>
+
+    <div class="compare-container" id="compareContainer">
+        <div style="position: fixed; top: 20px; left: 20px; z-index: 10;">
+            <button class="btn btn-secondary" id="closeCompareBtn">← 返回</button>
+            <button class="btn btn-primary" id="clearCompareBtn" style="margin-left: 12px;">清空</button>
+        </div>
+        <div class="compare-grid" id="compareGrid"></div>
+    </div>
+
+    <div class="random-overlay" id="randomOverlay">
+        <div class="random-display"><img src="" alt="" id="randomImage"></div>
+        <div class="random-actions">
+            <button class="btn btn-secondary" id="closeRandomBtn">关闭</button>
+            <button class="btn btn-primary" id="nextRandomBtn">下一张</button>
+            <button class="btn btn-secondary" id="randomToCompareBtn">对比</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+    <a id="downloadLink" style="display: none;"></a>
+
+    <script>
+    (function() {
+        var images = [];
+        var customTags = [];
+        var collections = [];
+        var compareList = [];
+        
+        var currentFilter = 'all';
+        var currentView = 'grid';
+        var currentImageId = null;
+        var currentFullscreenImgSrc = null;
+        var currentZoom = 100;
+        var currentOffsetX = 0;
+        var currentOffsetY = 0;
+        var isDragging = false;
+        var dragStartX = 0;
+        var dragStartY = 0;
+        var dirHandle = null;
+        var fileCounter = 0;
+        var folderCategories = [];
+        var configHandle = null;
+        var configVersion = '1.0';
+        var autoSaveTimer = null;
+
+        var defaultTags = ['手部', '脚部', '身体', '线条', '色彩', '材质', '丝袜', '鞋子', '贴图', '玩具', '结构', '面部', '头发', '服装', '背景', '花纹', '光影', '动态', '表情', '视角'];
+
+        function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 8) + (fileCounter++); }
+        
+        function showToast(message) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(function() { toast.classList.remove('show'); }, 3000);
+        }
+
+        async function loadConfigFile() {
+            if (!dirHandle) return { success: false };
+            
+            try {
+                configHandle = await dirHandle.getFileHandle('.refboard-config.json');
+                var file = await configHandle.getFile();
+                var text = await file.text();
+                var config = JSON.parse(text);
+                
+                customTags = config.customTags || [];
+                collections = config.collections || [];
+                
+                showToast('配置文件加载成功');
+                return { success: true, config: config };
+            } catch (e) {
+                if (e.name === 'NotFoundError') {
+                    return { success: false, needsCreate: true };
+                }
+                console.error('加载配置文件失败:', e);
+                return { success: false };
+            }
+        }
+
+        async function createConfigFile() {
+            if (!dirHandle) return false;
+            
+            try {
+                var config = {
+                    version: configVersion,
+                    created: new Date().toISOString(),
+                    customTags: [],
+                    collections: [],
+                    images: []
+                };
+                
+                configHandle = await dirHandle.getFileHandle('.refboard-config.json', { create: true });
+                await writeConfigFile(config);
+                
+                showToast('配置文件已创建');
+                return true;
+            } catch (e) {
+                console.error('创建配置文件失败:', e);
+                return false;
+            }
+        }
+
+        async function writeConfigFile(config) {
+            if (!configHandle) return false;
+            
+            try {
+                var writable = await configHandle.createWritable();
+                await writable.write(JSON.stringify(config, null, 2));
+                await writable.close();
+                return true;
+            } catch (e) {
+                console.error('写入配置文件失败:', e);
+                return false;
+            }
+        }
+
+        async function saveData() {
+            if (!configHandle) return;
+            
+            var config = {
+                version: configVersion,
+                updated: new Date().toISOString(),
+                customTags: customTags,
+                collections: collections,
+                images: images.map(function(img) {
+                    return {
+                        path: img.path,
+                        tags: img.tags || [],
+                        rating: img.rating || 0,
+                        favorite: img.favorite || false
+                    };
+                })
+            };
+            
+            await writeConfigFile(config);
+        }
+
+        function scheduleAutoSave() {
+            if (autoSaveTimer) {
+                clearTimeout(autoSaveTimer);
+            }
+            autoSaveTimer = setTimeout(function() {
+                saveData();
+            }, 2000);
+        }
+
+        function copyImageToClipboard(imgInfo) {
+            imgInfo.handle.getFile().then(function(file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = new Image();
+                    img.onload = function() {
+                        var canvas = document.createElement('canvas');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        var ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+                        canvas.toBlob(function(blob) {
+                            if (blob) {
+                                var item = new ClipboardItem({ [blob.type]: blob });
+                                navigator.clipboard.write([item]).then(function() {
+                                    showToast('图片已复制到剪贴板');
+                                }).catch(function() {
+                                    showToast('复制失败，请尝试截图');
+                                });
+                            }
+                        });
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('statTotal').textContent = images.length;
+            document.getElementById('statFolders').textContent = folderCategories.length;
+            document.getElementById('statFavorites').textContent = images.filter(function(m) { return m.favorite; }).length;
+            document.getElementById('totalCount').textContent = images.length;
+            document.getElementById('collectionsCount').textContent = collections.length;
+        }
+
+        function renderFolderList() {
+            var section = document.getElementById('folderSection');
+            var container = document.getElementById('folderTagList');
+            
+            if (folderCategories.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            
+            section.style.display = 'block';
+            var html = '';
+            for (var i = 0; i < folderCategories.length; i++) {
+                var folder = folderCategories[i];
+                var count = images.filter(function(m) { return m.category === folder; }).length;
+                html += '<span class="tag' + (currentFilter === folder ? ' active' : '') + '" data-filter="folder" data-folder="' + folder + '">📁 ' + folder + '<span class="count">' + count + '</span></span>';
+            }
+            container.innerHTML = html;
+            
+            container.querySelectorAll('.tag[data-filter="folder"]').forEach(function(tagEl) {
+                tagEl.addEventListener('click', function() {
+                    var folder = tagEl.dataset.folder;
+                    if (currentFilter === folder) {
+                        currentFilter = 'all';
+                        tagEl.classList.remove('active');
+                    } else {
+                        document.querySelectorAll('.tag').forEach(function(t) { t.classList.remove('active'); });
+                        tagEl.classList.add('active');
+                        currentFilter = folder;
+                    }
+                    renderMaterials();
+                });
+            });
+        }
+
+        function renderTagList() {
+            var tagList = document.getElementById('tagList');
+            var allTags = defaultTags.concat(customTags);
+            var html = '';
+            for (var i = 0; i < allTags.length; i++) {
+                var tag = allTags[i];
+                var count = images.filter(function(m) { return m.tags && m.tags.indexOf(tag) !== -1; }).length;
+                html += '<span class="tag' + (currentFilter === tag ? ' active' : '') + '" data-filter="tag" data-tag="' + tag + '">' + tag + '<span class="count">' + count + '</span></span>';
+            }
+            tagList.innerHTML = html;
+
+            var customTagList = document.getElementById('customTagList');
+            customTagList.innerHTML = customTags.map(function(tag) {
+                var count = images.filter(function(m) { return m.tags && m.tags.indexOf(tag) !== -1; }).length;
+                return '<span class="tag' + (currentFilter === tag ? ' active' : '') + '" data-filter="tag" data-tag="' + tag + '">' + tag + '<span class="count">' + count + '</span></span>';
+            }).join('');
+
+            document.querySelectorAll('#tagList .tag, #customTagList .tag').forEach(function(tagEl) {
+                tagEl.addEventListener('click', function() {
+                    var tag = tagEl.dataset.tag;
+                    if (currentFilter === tag) {
+                        currentFilter = 'all';
+                        tagEl.classList.remove('active');
+                    } else {
+                        document.querySelectorAll('.tag').forEach(function(t) { t.classList.remove('active'); });
+                        tagEl.classList.add('active');
+                        currentFilter = tag;
+                    }
+                    renderMaterials();
+                });
+            });
+        }
+
+        function renderMaterials() {
+            var grid = document.getElementById('imageGrid');
+            var filtered = images.slice();
+            
+            if (currentFilter === 'favorites') {
+                filtered = filtered.filter(function(m) { return m.favorite; });
+            } else if (currentFilter !== 'all') {
+                filtered = filtered.filter(function(m) { return m.category === currentFilter || (m.tags && m.tags.indexOf(currentFilter) !== -1); });
+            }
+
+            var searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                filtered = filtered.filter(function(m) {
+                    return m.name.toLowerCase().indexOf(searchTerm) !== -1 || 
+                           m.category.toLowerCase().indexOf(searchTerm) !== -1 ||
+                           (m.tags && m.tags.some(function(t) { return t.toLowerCase().indexOf(searchTerm) !== -1; }));
+                });
+            }
+
+            var sortValue = document.getElementById('sortSelect').value;
+            if (sortValue === 'name-asc') filtered.sort(function(a, b) { return a.name.localeCompare(b.name); });
+            else if (sortValue === 'name-desc') filtered.sort(function(a, b) { return b.name.localeCompare(a.name); });
+            else if (sortValue === 'rating-desc') filtered.sort(function(a, b) { return (b.rating || 0) - (a.rating || 0); });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><div class="icon">📂</div><h3>暂无素材</h3><p>选择文件夹开始使用</p></div>';
+                return;
+            }
+
+            grid.style.display = currentView === 'grid' ? 'grid' : 'flex';
+            grid.className = currentView === 'grid' ? 'image-grid' : 'image-list';
+
+            var html = '';
+            for (var i = 0; i < filtered.length; i++) {
+                var img = filtered[i];
+                if (currentView === 'grid') {
+                    html += '<div class="image-card" data-id="' + img.id + '">' +
+                        '<img src="" alt="' + img.name + '" data-index="' + i + '">' +
+                        '<div class="overlay"></div>' +
+                        '<div class="card-actions">' +
+                        '<button class="card-action-btn' + (img.favorite ? ' favorited' : '') + '" data-action="favorite" data-id="' + img.id + '">' + (img.favorite ? '⭐' : '☆') + '</button>' +
+                        '<button class="card-action-btn" data-action="copy" data-id="' + img.id + '">📋</button>' +
+                        '<button class="card-action-btn" data-action="compare" data-id="' + img.id + '">⚖️</button>' +
+                        '</div>' +
+                        '<div class="rating" data-id="' + img.id + '">' +
+                        '<span class="star' + (1 <= (img.rating || 0) ? ' active' : '') + '" data-rating="1">★</span>' +
+                        '<span class="star' + (2 <= (img.rating || 0) ? ' active' : '') + '" data-rating="2">★</span>' +
+                        '<span class="star' + (3 <= (img.rating || 0) ? ' active' : '') + '" data-rating="3">★</span>' +
+                        '<span class="star' + (4 <= (img.rating || 0) ? ' active' : '') + '" data-rating="4">★</span>' +
+                        '<span class="star' + (5 <= (img.rating || 0) ? ' active' : '') + '" data-rating="5">★</span>' +
+                        '</div>' +
+                        '<div class="info"><h4>' + img.name + '</h4>';
+                    if (img.category) {
+                        html += '<span class="folder-tag">📁 ' + img.category + '</span>';
+                    }
+                    html += '<div class="tags">';
+                    var tags = img.tags || [];
+                    for (var j = 0; j < Math.min(tags.length, 3); j++) {
+                        html += '<span class="mini-tag">' + tags[j] + '</span>';
+                    }
+                    html += '</div></div></div>';
+                } else {
+                    html += '<div class="image-list-item" data-id="' + img.id + '">' +
+                        '<img src="" alt="' + img.name + '" data-index="' + i + '">' +
+                        '<div class="content"><h4>' + img.name + '</h4>' +
+                        '<div class="meta">';
+                    if (img.category) {
+                        html += '<span class="folder-tag">📁 ' + img.category + '</span>';
+                    }
+                    html += '<span>' + (img.tags ? img.tags.join(', ') : '无标签') + '</span></div></div>' +
+                        '<div class="card-actions" style="opacity: 1; position: static;">' +
+                        '<button class="card-action-btn' + (img.favorite ? ' favorited' : '') + '" data-action="favorite" data-id="' + img.id + '">' + (img.favorite ? '⭐' : '☆') + '</button>' +
+                        '<button class="card-action-btn" data-action="copy" data-id="' + img.id + '">📋</button>' +
+                        '</div></div>';
+                }
+            }
+            grid.innerHTML = html;
+
+            var imgs = grid.querySelectorAll('img[data-index]');
+            for (var i = 0; i < imgs.length; i++) {
+                (function(index) {
+                    var imgEl = imgs[index];
+                    var imgInfo = filtered[index];
+                    imgInfo.handle.getFile().then(function(file) {
+                        imgEl.src = URL.createObjectURL(file);
+                    });
+                })(i);
+            }
+
+            var cards = grid.querySelectorAll('.image-card, .image-list-item');
+            for (var i = 0; i < cards.length; i++) {
+                (function(card) {
+                    card.addEventListener('click', function(e) {
+                        var actionEl = e.target.closest('[data-action]');
+                        var id = card.dataset.id;
+                        if (actionEl) {
+                            var action = actionEl.dataset.action;
+                            if (action === 'favorite') toggleFavorite(id);
+                            else if (action === 'compare') addToCompare(id);
+                            else if (action === 'copy') {
+                                var img = images.filter(function(i) { return i.id === id; })[0];
+                                if (img) copyImageToClipboard(img);
+                            }
+                        } else {
+                            openPreview(id);
+                        }
+                    });
+                })(cards[i]);
+            }
+
+            var ratings = grid.querySelectorAll('.rating');
+            for (var i = 0; i < ratings.length; i++) {
+                (function(ratingEl) {
+                    ratingEl.addEventListener('click', function(e) {
+                        if (e.target.classList.contains('star')) {
+                            var id = ratingEl.dataset.id;
+                            var rating = parseInt(e.target.dataset.rating);
+                            setRating(id, rating);
+                        }
+                    });
+                })(ratings[i]);
+            }
+        }
+
+        function toggleFavorite(id) {
+            var img = images.filter(function(m) { return m.id === id; })[0];
+            if (img) {
+                img.favorite = !img.favorite;
+                scheduleAutoSave();
+                renderMaterials();
+                updateStats();
+            }
+        }
+
+        function setRating(id, rating) {
+            var img = images.filter(function(m) { return m.id === id; })[0];
+            if (img) {
+                img.rating = rating;
+                scheduleAutoSave();
+                renderMaterials();
+            }
+        }
+
+        function deleteImage(id) {
+            if (!confirm('确定要从列表中移除这张图片吗？\n（不会删除文件，只是不再显示）')) {
+                return;
+            }
+            
+            var index = images.findIndex(function(m) { return m.id === id; });
+            if (index !== -1) {
+                images.splice(index, 1);
+                scheduleAutoSave();
+                document.getElementById('previewModal').classList.remove('active');
+                renderMaterials();
+                renderTagList();
+                updateStats();
+                showToast('图片已从列表中移除');
+            }
+        }
+
+        function renameTag(oldTag, newTag) {
+            if (!newTag || newTag.trim() === '') return;
+            newTag = newTag.trim();
+            if (newTag === oldTag) return;
+            if (defaultTags.indexOf(newTag) !== -1 || customTags.indexOf(newTag) !== -1) {
+                showToast('标签已存在');
+                return;
+            }
+            
+            customTags = customTags.map(function(t) { return t === oldTag ? newTag : t; });
+            
+            for (var i = 0; i < images.length; i++) {
+                if (images[i].tags) {
+                    images[i].tags = images[i].tags.map(function(t) { return t === oldTag ? newTag : t; });
+                }
+            }
+            
+            scheduleAutoSave();
+            renderMaterials();
+            renderTagList();
+            if (currentImageId) openPreview(currentImageId);
+            showToast('标签已重命名为：' + newTag);
+        }
+
+        function removeTagFromImage(tag) {
+            var mat = images.filter(function(m) { return m.id === currentImageId; })[0];
+            if (mat && mat.tags) {
+                var index = mat.tags.indexOf(tag);
+                if (index !== -1) {
+                    mat.tags.splice(index, 1);
+                    scheduleAutoSave();
+                    openPreview(currentImageId);
+                    renderMaterials();
+                    renderTagList();
+                }
+            }
+        }
+
+        function openPreview(id) {
+            var img = images.filter(function(m) { return m.id === id; })[0];
+            if (!img) return;
+            currentImageId = id;
+            
+            img.handle.getFile().then(function(file) {
+                var url = URL.createObjectURL(file);
+                currentFullscreenImgSrc = url;
+                document.getElementById('previewImage').src = url;
+            });
+            
+            document.getElementById('previewFilename').textContent = img.name;
+            document.getElementById('previewFolder').textContent = img.category || '根目录';
+            
+            var currentTagsContainer = document.getElementById('currentTagsList');
+            var materialTags = img.tags || [];
+            if (materialTags.length === 0) {
+                currentTagsContainer.innerHTML = '<span style="color: var(--text-muted); font-size: 13px;">暂无标签，点击下方添加</span>';
+            } else {
+                currentTagsContainer.innerHTML = materialTags.map(function(tag) {
+                    return '<span class="modal-tag current-tags" data-tag="' + tag + '">' +
+                           '<span class="tag-text">' + tag + '</span>' +
+                           '<span class="edit-tag" data-edit-tag="' + tag + '" title="重命名">✏️</span>' +
+                           '<span class="remove-tag" data-remove-tag="' + tag + '" title="删除">×</span></span>';
+                }).join('');
+                
+                currentTagsContainer.querySelectorAll('.edit-tag').forEach(function(editBtn) {
+                    editBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        var tagToEdit = editBtn.dataset.editTag;
+                        var tagSpan = editBtn.parentElement.querySelector('.tag-text');
+                        var currentText = tagSpan.textContent;
+                        
+                        tagSpan.innerHTML = '<input type="text" class="tag-edit-input" value="' + currentText + '">';
+                        var input = tagSpan.querySelector('input');
+                        input.focus();
+                        input.select();
+                        
+                        input.addEventListener('keydown', function(ev) {
+                            if (ev.key === 'Enter') {
+                                renameTag(tagToEdit, input.value);
+                            } else if (ev.key === 'Escape') {
+                                openPreview(currentImageId);
+                            }
+                        });
+                        input.addEventListener('blur', function() {
+                            setTimeout(function() {
+                                if (document.querySelector('.tag-edit-input')) {
+                                    renameTag(tagToEdit, input.value);
+                                }
+                            }, 100);
+                        });
+                    });
+                });
+                
+                currentTagsContainer.querySelectorAll('.remove-tag').forEach(function(removeBtn) {
+                    removeBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        var tagToRemove = removeBtn.dataset.removeTag;
+                        removeTagFromImage(tagToRemove);
+                    });
+                });
+            }
+            
+            var container = document.getElementById('previewTags');
+            var allTags = defaultTags.concat(customTags);
+            var html = '';
+            for (var i = 0; i < allTags.length; i++) {
+                var tag = allTags[i];
+                var isSelected = materialTags.indexOf(tag) !== -1;
+                if (!isSelected) {
+                    html += '<span class="modal-tag" data-tag="' + tag + '">' + tag + '</span>';
+                }
+            }
+            container.innerHTML = html;
+            
+            container.querySelectorAll('.modal-tag').forEach(function(tagEl) {
+                tagEl.addEventListener('click', function() {
+                    var tag = tagEl.dataset.tag;
+                    var mat = images.filter(function(m) { return m.id === currentImageId; })[0];
+                    if (mat) {
+                        if (!mat.tags) mat.tags = [];
+                        if (mat.tags.indexOf(tag) === -1) {
+                            if (defaultTags.indexOf(tag) === -1 && customTags.indexOf(tag) === -1) {
+                                customTags.push(tag);
+                            }
+                            mat.tags.push(tag);
+                            scheduleAutoSave();
+                            openPreview(currentImageId);
+                            renderMaterials();
+                            renderTagList();
+                        }
+                    }
+                });
+            });
+            
+            var ratingEl = document.getElementById('previewRating');
+            ratingEl.querySelectorAll('.star').forEach(function(star) {
+                star.classList.toggle('active', parseInt(star.dataset.rating) <= (img.rating || 0));
+            });
+            
+            document.getElementById('previewModal').classList.add('active');
+        }
+
+        function setZoom(level) {
+            currentZoom = Math.max(50, Math.min(400, level));
+            var img = document.getElementById('fullscreenImage');
+            img.style.transform = 'translate(' + currentOffsetX + 'px, ' + currentOffsetY + 'px) scale(' + (currentZoom / 100) + ')';
+            document.getElementById('zoomLevel').textContent = currentZoom + '%';
+        }
+
+        function setOffset(x, y) {
+            currentOffsetX = x;
+            currentOffsetY = y;
+            var img = document.getElementById('fullscreenImage');
+            img.style.transform = 'translate(' + currentOffsetX + 'px, ' + currentOffsetY + 'px) scale(' + (currentZoom / 100) + ')';
+        }
+
+        function openFullscreen() {
+            if (currentFullscreenImgSrc) {
+                currentZoom = 100;
+                currentOffsetX = 0;
+                currentOffsetY = 0;
+                var img = document.getElementById('fullscreenImage');
+                img.src = currentFullscreenImgSrc;
+                img.style.transform = 'translate(0, 0) scale(1)';
+                document.getElementById('zoomLevel').textContent = '100%';
+                document.getElementById('fullscreenOverlay').classList.add('active');
+            }
+        }
+
+        function addToCompare(id) {
+            var img = images.filter(function(m) { return m.id === id; })[0];
+            if (!img) return;
+            if (compareList.length >= 4) { showToast('对比栏最多4张'); return; }
+            if (!compareList.filter(function(m) { return m.id === id; })[0]) {
+                compareList.push(img);
+                showToast('已添加到对比');
+            }
+        }
+
+        function renderCompare() {
+            var grid = document.getElementById('compareGrid');
+            if (compareList.length === 0) {
+                grid.className = 'compare-grid cols-1';
+                grid.innerHTML = '<div class="compare-item"><div class="compare-placeholder"><div class="icon">⚖️</div><p>点击卡片上的对比按钮添加图片</p></div></div>';
+            } else {
+                var cols = Math.min(compareList.length, 4);
+                grid.className = 'compare-grid cols-' + cols;
+                var html = '';
+                for (var i = 0; i < compareList.length; i++) {
+                    var img = compareList[i];
+                    html += '<div class="compare-item"><img src="" data-compare-index="' + i + '"><button class="remove-compare" data-id="' + img.id + '">&times;</button></div>';
+                }
+                grid.innerHTML = html;
+                
+                var imgs = grid.querySelectorAll('img[data-compare-index]');
+                for (var i = 0; i < imgs.length; i++) {
+                    (function(index) {
+                        var imgEl = imgs[index];
+                        var img = compareList[index];
+                        img.handle.getFile().then(function(file) {
+                            imgEl.src = URL.createObjectURL(file);
+                        });
+                    })(i);
+                }
+                
+                grid.querySelectorAll('.remove-compare').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var id = btn.dataset.id;
+                        compareList = compareList.filter(function(m) { return m.id !== id; });
+                        renderCompare();
+                    });
+                });
+            }
+        }
+
+        function renderCollections() {
+            var grid = document.getElementById('collectionGrid');
+            if (collections.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><div class="icon">📁</div><h3>暂无收藏夹</h3><p>创建一个收藏夹来整理素材</p></div>';
+            } else {
+                grid.innerHTML = collections.map(function(col) {
+                    return '<div class="collection-card"><h4 style="font-size: 18px; margin-bottom: 8px;">' + col.name + '</h4><p style="color: var(--text-muted); font-size: 13px;">' + col.materialIds.length + ' 个素材</p></div>';
+                }).join('');
+            }
+            updateStats();
+        }
+
+        function switchView(view) {
+            document.querySelectorAll('.nav-btn').forEach(function(btn) {
+                btn.classList.toggle('active', btn.dataset.view === view);
+            });
+            
+            if (view === 'library') {
+                document.getElementById('libraryView').style.display = 'block';
+                document.getElementById('collectionsView').style.display = 'none';
+                document.getElementById('compareContainer').classList.remove('active');
+            } else if (view === 'collections') {
+                document.getElementById('libraryView').style.display = 'none';
+                document.getElementById('collectionsView').style.display = 'block';
+                document.getElementById('compareContainer').classList.remove('active');
+                renderCollections();
+            } else if (view === 'compare') {
+                document.getElementById('libraryView').style.display = 'none';
+                document.getElementById('collectionsView').style.display = 'none';
+                document.getElementById('compareContainer').classList.add('active');
+                renderCompare();
+            }
+        }
+
+        function showRandom() {
+            if (images.length === 0) { showToast('请先选择文件夹'); return; }
+            var randomImg = images[Math.floor(Math.random() * images.length)];
+            randomImg.handle.getFile().then(function(file) {
+                document.getElementById('randomImage').src = URL.createObjectURL(file);
+                document.getElementById('randomImage').dataset.id = randomImg.id;
+            });
+            document.getElementById('randomOverlay').classList.add('active');
+        }
+
+        async function scanFolder(dir, parentPath = '', parentFolder = '') {
+            var entries = [];
+            try {
+                for await (var entry of dir.values()) {
+                    if (entry.kind === 'file') {
+                        var name = entry.name.toLowerCase();
+                        if (name === '.refboard-config.json') continue;
+                        if (name.endsWith('.jpg') || name.endsWith('.jpeg') || name.endsWith('.png') || 
+                            name.endsWith('.gif') || name.endsWith('.webp') || name.endsWith('.bmp')) {
+                            var fullPath = parentPath ? parentPath + '/' + entry.name : entry.name;
+                            entries.push({ 
+                                name: entry.name, 
+                                handle: entry, 
+                                path: fullPath,
+                                category: parentFolder 
+                            });
+                        }
+                    } else if (entry.kind === 'directory') {
+                        var subPath = parentPath ? parentPath + '/' + entry.name : entry.name;
+                        var subEntries = await scanFolder(entry, subPath, entry.name);
+                        entries = entries.concat(subEntries);
+                    }
+                }
+            } catch (e) { console.error(e); }
+            return entries;
+        }
+
+        async function loadFolder() {
+            if (!dirHandle) return;
+            fileCounter = 0;
+            
+            showToast('正在扫描文件夹...');
+            
+            var entries = await scanFolder(dirHandle);
+            
+            var configResult = await loadConfigFile();
+            var imageConfigMap = {};
+            
+            if (!configResult.success) {
+                if (configResult.needsCreate) {
+                    await createConfigFile();
+                }
+            } else if (configResult.config && configResult.config.images) {
+                configResult.config.images.forEach(function(imgConfig) {
+                    imageConfigMap[imgConfig.path] = imgConfig;
+                });
+            }
+            
+            folderCategories = [];
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].category && folderCategories.indexOf(entries[i].category) === -1) {
+                    folderCategories.push(entries[i].category);
+                }
+            }
+            folderCategories.sort();
+            
+            images = entries.map(function(entry) {
+                var saved = imageConfigMap[entry.path];
+                return {
+                    id: generateId(),
+                    name: entry.name,
+                    path: entry.path,
+                    category: entry.category,
+                    handle: entry.handle,
+                    tags: saved ? (saved.tags || []) : [],
+                    rating: saved ? (saved.rating || 0) : 0,
+                    favorite: saved ? (saved.favorite || false) : false
+                };
+            });
+            
+            images.sort(function(a, b) { 
+                if (a.category !== b.category) {
+                    return (a.category || 'zzz').localeCompare(b.category || 'zzz');
+                }
+                return a.name.localeCompare(b.name); 
+            });
+            
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('libraryView').style.display = 'block';
+            
+            renderFolderList();
+            renderTagList();
+            renderMaterials();
+            updateStats();
+            
+            var folderInfo = folderCategories.length > 0 ? '，包含 ' + folderCategories.length + ' 个分类' : '';
+            showToast('已加载 ' + images.length + ' 张图片' + folderInfo);
+        }
+
+        async function openFolder() {
+            try {
+                dirHandle = await window.showDirectoryPicker({ mode: 'readwrite', startIn: 'pictures' });
+                await loadFolder();
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    showToast('无法打开文件夹');
+                    console.error(e);
+                }
+            }
+        }
+
+        function initEvents() {
+            document.getElementById('openFolderBtn').addEventListener('click', openFolder);
+            var welcomeBtn = document.getElementById('welcomeOpenFolder');
+            if (welcomeBtn) welcomeBtn.addEventListener('click', openFolder);
+            
+            document.getElementById('saveConfigBtn').addEventListener('click', async function() {
+                await saveData();
+                showToast('配置已保存到文件夹');
+            });
+            
+            document.getElementById('closePreviewModal').addEventListener('click', function() { document.getElementById('previewModal').classList.remove('active'); });
+            
+            document.getElementById('zoomImageBtn').addEventListener('click', openFullscreen);
+            document.getElementById('closeFullscreen').addEventListener('click', function() { document.getElementById('fullscreenOverlay').classList.remove('active'); });
+            document.getElementById('fullscreenOverlay').addEventListener('click', function(e) {
+                if (e.target === document.getElementById('fullscreenOverlay')) {
+                    document.getElementById('fullscreenOverlay').classList.remove('active');
+                }
+            });
+            document.getElementById('zoomInBtn').addEventListener('click', function(e) { e.stopPropagation(); setZoom(currentZoom + 25); });
+            document.getElementById('zoomOutBtn').addEventListener('click', function(e) { e.stopPropagation(); setZoom(currentZoom - 25); });
+            
+            var fullscreenImg = document.getElementById('fullscreenImage');
+            fullscreenImg.addEventListener('mousedown', function(e) {
+                if (currentZoom > 100) {
+                    isDragging = true;
+                    dragStartX = e.clientX - currentOffsetX;
+                    dragStartY = e.clientY - currentOffsetY;
+                    fullscreenImg.style.cursor = 'grabbing';
+                }
+            });
+            document.addEventListener('mousemove', function(e) {
+                if (isDragging) {
+                    var newOffsetX = e.clientX - dragStartX;
+                    var newOffsetY = e.clientY - dragStartY;
+                    setOffset(newOffsetX, newOffsetY);
+                }
+            });
+            document.addEventListener('mouseup', function() {
+                if (isDragging) {
+                    isDragging = false;
+                    fullscreenImg.style.cursor = 'zoom-out';
+                }
+            });
+            
+            document.getElementById('addNewTagBtn').addEventListener('click', function() {
+                var input = document.getElementById('imageNewTag');
+                var tag = input.value.trim();
+                if (tag && currentImageId) {
+                    var img = images.filter(function(m) { return m.id === currentImageId; })[0];
+                    if (img) {
+                        if (!img.tags) img.tags = [];
+                        if (img.tags.indexOf(tag) === -1) {
+                            if (defaultTags.indexOf(tag) === -1 && customTags.indexOf(tag) === -1) {
+                                customTags.push(tag);
+                            }
+                            img.tags.push(tag);
+                            scheduleAutoSave();
+                            renderMaterials();
+                            renderTagList();
+                            openPreview(currentImageId);
+                        }
+                    }
+                    input.value = '';
+                }
+            });
+            
+            document.getElementById('previewRating').addEventListener('click', function(e) {
+                if (e.target.classList.contains('star') && currentImageId) {
+                    var rating = parseInt(e.target.dataset.rating);
+                    setRating(currentImageId, rating);
+                    var stars = document.getElementById('previewRating').querySelectorAll('.star');
+                    stars.forEach(function(star) {
+                        star.classList.toggle('active', parseInt(star.dataset.rating) <= rating);
+                    });
+                }
+            });
+            
+            document.getElementById('copyImageBtn').addEventListener('click', function() {
+                var img = images.filter(function(m) { return m.id === currentImageId; })[0];
+                if (img) copyImageToClipboard(img);
+            });
+            
+            document.getElementById('addToCompareBtn').addEventListener('click', function() {
+                addToCompare(currentImageId);
+            });
+            
+            document.getElementById('deleteImageBtn').addEventListener('click', function() {
+                if (currentImageId) {
+                    deleteImage(currentImageId);
+                }
+            });
+            
+            document.getElementById('searchInput').addEventListener('input', renderMaterials);
+            document.getElementById('sortSelect').addEventListener('change', renderMaterials);
+            
+            document.querySelectorAll('.view-toggle button').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-toggle button').forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    currentView = btn.dataset.view;
+                    renderMaterials();
+                });
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() { switchView(btn.dataset.view); });
+            });
+            
+            document.getElementById('randomBtn').addEventListener('click', showRandom);
+            document.getElementById('nextRandomBtn').addEventListener('click', showRandom);
+            document.getElementById('closeRandomBtn').addEventListener('click', function() { document.getElementById('randomOverlay').classList.remove('active'); });
+            
+            document.getElementById('randomToCompareBtn').addEventListener('click', function() {
+                var id = document.getElementById('randomImage').dataset.id;
+                if (id) addToCompare(id);
+            });
+            
+            document.getElementById('closeCompareBtn').addEventListener('click', function() { switchView('library'); });
+            document.getElementById('clearCompareBtn').addEventListener('click', function() { compareList = []; renderCompare(); });
+            
+            document.getElementById('addCustomTagBtn').addEventListener('click', function() {
+                var input = document.getElementById('customTagInput');
+                input.style.display = input.style.display === 'none' ? 'flex' : 'none';
+            });
+            document.getElementById('saveTagBtn').addEventListener('click', function() {
+                var input = document.getElementById('newTagInput');
+                var tag = input.value.trim();
+                if (tag && customTags.indexOf(tag) === -1 && defaultTags.indexOf(tag) === -1) {
+                    customTags.push(tag);
+                    scheduleAutoSave();
+                    renderTagList();
+                    input.value = '';
+                    document.getElementById('customTagInput').style.display = 'none';
+                    showToast('标签已添加');
+                }
+            });
+            
+            document.getElementById('createCollectionBtn').addEventListener('click', function() {
+                var name = document.getElementById('newCollectionName').value.trim();
+                if (name) {
+                    collections.push({ id: generateId(), name: name, materialIds: [] });
+                    scheduleAutoSave();
+                    document.getElementById('newCollectionName').value = '';
+                    renderCollections();
+                    showToast('收藏夹创建成功');
+                }
+            });
+            
+            window.addEventListener('beforeunload', function(e) {
+                if (configHandle) {
+                    saveData();
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.getElementById('previewModal').classList.remove('active');
+                    document.getElementById('randomOverlay').classList.remove('active');
+                    document.getElementById('fullscreenOverlay').classList.remove('active');
+                }
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    saveData();
+                    showToast('配置已保存到文件夹');
+                }
+            });
+        }
+        
+        if ('showDirectoryPicker' in window) {
+            document.getElementById('welcome').style.display = 'block';
+        } else {
+            document.getElementById('welcome').innerHTML = '<div class="welcome"><div style="font-size: 80px; margin-bottom: 24px;">⚠️</div><h1>浏览器不支持</h1><p>文件夹模式需要 Chrome 91+ 或 Edge 91+</p></div>';
+        }
+        
+        initEvents();
+        renderTagList();
+        updateStats();
+    })();
+    </script>
+</body>
+</html>
